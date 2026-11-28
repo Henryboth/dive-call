@@ -1,7 +1,7 @@
 {
   "name": "Dive Call",
   "short_name": "Dive Call",
-  "description": "Spearfishing conditions for Miller's Point, Betty's Bay and Bakoven.",
+  "description": "Spearfishing conditions for Miller's Point, Kalk Bay, Rooi-Els, Betty's Bay and Bakoven.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

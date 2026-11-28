@@ -16,6 +16,36 @@
       }
     },
     {
+      "id": "kalkbay",
+      "name": "Kalk Bay",
+      "area": "False Bay",
+      "lat": -34.1283,
+      "lon": 18.4497,
+      "facing": 110,
+      "shelter": 0.6,
+      "note": "West side of False Bay, like Miller’s Point. SE wind blows straight in, NW and W are offshore. Watch the boat traffic near the harbour.",
+      "marine": {
+        "lat": -34.1283,
+        "lon": 18.4497,
+        "offsetKm": 0
+      }
+    },
+    {
+      "id": "rooiels",
+      "name": "Rooi-Els",
+      "area": "False Bay east",
+      "lat": -34.2985,
+      "lon": 18.816,
+      "facing": 255,
+      "shelter": 0.8,
+      "note": "East side of False Bay. The south-easter blows off the mountains here, so it can stay clean when the west side is blown out. More open to swell wrapping into the bay.",
+      "marine": {
+        "lat": -34.2985,
+        "lon": 18.816,
+        "offsetKm": 0
+      }
+    },
+    {
       "id": "bettys",
       "name": "Betty's Bay",
       "area": "Overberg",

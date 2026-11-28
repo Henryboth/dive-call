@@ -1,6 +1,6 @@
 # Dive Call
 
-Rates spearfishing conditions at Miller's Point, Betty's Bay and Bakoven, shows them on a web page you can add to your phone's home screen, and sends a phone notification when a good window is coming.
+Rates spearfishing conditions at Miller's Point, Kalk Bay, Rooi-Els, Betty's Bay and Bakoven, shows them on a web page you can add to your phone's home screen, and sends a phone notification when a good window is coming.
 
 It refreshes itself four times a day (04:00, 10:00, 16:00 and 22:00 Cape Town time) and costs nothing to run. It uses Open-Meteo for forecasts, GitHub Actions to run the update, GitHub Pages to host the page, and a tiny Cloudflare Worker (free plan) to keep the list of phones that turned alerts on. Telegram can be added too. There are no accounts for your friends, no tracking and no analytics.
 
@@ -58,6 +58,7 @@ Each spot looks like this:
 
 ```json
 {
+  "windUnit": "kmh",
   "sessions": [
     { "name": "Morning", "from": 6, "to": 12 },
     { "name": "Afternoon", "from": 12, "to": 18 }
@@ -74,6 +75,7 @@ Each spot looks like this:
 }
 ```
 
+- **windUnit**: `"kmh"` or `"kt"`. This only changes how wind speeds are written on the page and in alerts. The scoring always works in knots, so the ratings stay the same.
 - **sessions**: the dive windows, in hours of the day. A session covers hours from `from` up to, but not including, `to`. Hours of darkness are left out using that day's sunrise and sunset.
 - **tiers**: the lowest score for each tier. Exceptional also needs every component (wind, swell and clarity) to be at least `exceptionalMinComponent`.
 - **water**: when to add the "cold, likely upwelling" note.

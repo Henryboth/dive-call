@@ -129,3 +129,18 @@ test('hourly sessions use settings hours and skip the dark', () => {
   const custom = S.rateSpot({ ...spot(100), rows }, { sessions: [{ name: 'Dawn', from: 5, to: 9 }] });
   assert.deepEqual(custom.sessions.map(s => s.name), ['Dawn', 'Dawn']);
 });
+
+test('wind can be shown in km/h without changing the scores', () => {
+  assert.equal(S.speed(7, 'kmh'), '13 km/h');
+  assert.equal(S.speed(7, 'kt'), '7 kt');
+  assert.equal(S.speed(21, 'kmh', false), '39');
+  const sp = protoData.spots[0];
+  const kt = S.rateSpot(sp), kmh = S.rateSpot(sp, { windUnit: 'kmh' });
+  const t = x => x.slots.find(s => s.r.t === '2026-11-28T08:00');
+  assert.equal(t(kmh).parts[0].text, 'WNW 13 km/h, offshore');
+  assert.equal(t(kmh).parts[0].brief, 'WNW 13 km/h offshore');
+  assert.deepEqual(kmh.slots.map(x => x.score), kt.slots.map(x => x.score));
+  const gusty = S.rateSpot({ facing: 100, shelter: 0.6, rows: hourly(30, { w: 12, g: 21, wd: 135 }) }, { windUnit: 'kmh' });
+  assert.equal(gusty.slots[29].parts[0].text, 'SE 22 km/h, onshore, gusting 39');
+  assert.match(gusty.slots[29].parts[2].text, /avg 18 km\/h/);
+});

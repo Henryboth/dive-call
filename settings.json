@@ -1,4 +1,5 @@
 {
+  "windUnit": "kmh",
   "sessions": [
     { "name": "Morning", "from": 6, "to": 12 },
     { "name": "Afternoon", "from": 12, "to": 18 }
