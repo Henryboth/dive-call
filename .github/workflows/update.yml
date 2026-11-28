@@ -5,6 +5,11 @@ on:
     # UTC. Cape Town is UTC+2, so this is 04:00, 10:00, 16:00 and 22:00 local.
     - cron: '0 2,8,14,20 * * *'
   workflow_dispatch: # the "Run workflow" button on the Actions tab
+    inputs:
+      telegram_test:
+        description: 'Also send a test message to the Telegram group'
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -43,7 +48,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PAGE_URL: ${{ vars.PAGE_URL }}
-        run: node scripts/notify.mjs
+        run: |
+          if [ "${{ inputs.telegram_test }}" = "true" ]; then node scripts/notify.mjs --test; fi
+          node scripts/notify.mjs
 
       - name: Commit data if it changed
         run: |

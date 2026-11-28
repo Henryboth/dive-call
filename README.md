@@ -98,6 +98,12 @@ TELEGRAM_BOT_TOKEN=<token> node scripts/notify.mjs --find-chat
 
 Group IDs start with a minus sign.
 
+To check the secrets work on GitHub, go to **Actions > Update forecast > Run workflow** and tick **Also send a test message to the Telegram group**. Or run:
+
+```bash
+gh workflow run update.yml -f telegram_test=true
+```
+
 Other commands:
 
 ```bash
