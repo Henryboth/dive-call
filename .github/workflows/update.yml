@@ -25,9 +25,6 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
 
@@ -80,5 +77,14 @@ jobs:
         with:
           path: web
 
+  # Publishing runs as its own job, as in GitHub's Pages template, so the page bundle
+  # from the job above is fully registered before it's deployed.
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
