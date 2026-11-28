@@ -1,0 +1,13 @@
+{
+  "name": "dive-call",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spearfishing conditions for three Cape spots, with Telegram alerts",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "notify": "node scripts/notify.mjs",
+    "test": "node --test",
+    "serve": "npx serve web"
+  }
+}

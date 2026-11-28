@@ -1,0 +1,24 @@
+{
+  "sessions": [
+    { "name": "Morning", "from": 6, "to": 12 },
+    { "name": "Afternoon", "from": 12, "to": 18 }
+  ],
+  "tiers": {
+    "fair": 40,
+    "good": 55,
+    "great": 70,
+    "exceptional": 88,
+    "exceptionalMinComponent": 80
+  },
+  "water": {
+    "coldBelowC": 13,
+    "dropInDayC": 2
+  },
+  "alerts": {
+    "alertTiers": ["great", "exceptional"],
+    "callOffTiers": ["fair", "poor"],
+    "lookAheadHours": 48,
+    "pageUrl": ""
+  },
+  "staleAfterHours": 12
+}

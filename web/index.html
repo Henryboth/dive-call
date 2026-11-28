@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dive Call</title>
+<meta name="description" content="Spearfishing conditions for Miller's Point, Betty's Bay and Bakoven, rated from the latest forecast.">
+<meta name="theme-color" content="#0a3a44">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dive Call">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a skipper's morning call, short and decisive
+   IDEA: a water-clarity chart, the tier colours run from murky to gin-clear
+   PICTURE: three spot strips of hourly bars for the chosen day, coloured by clarity tier
+   COLOUR and TYPE: deep kelp-water band, white ground, clarity scale; Archivo wide for calls, normal for text
+   LAYOUT: verdict band, day tabs, three spot columns, method and legend at the foot */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061a20);--ink:light-dark(#0c2026,#e3eef0);--mute:light-dark(#5a6d72,#8fa6ab);
+--line:light-dark(#e3e9ea,#14323a);--panel:light-dark(#f6f9f9,#0a252c);--band:#0a3a44;--bandInk:#eaf6f7;
+--warn:light-dark(#fff6dc,#2a2510);--warnLine:light-dark(#c9a227,#cbbd5c);
+--poor:light-dark(#8c7853,#b39a6a);--fair:light-dark(#a1953a,#cbbd5c);--good:light-dark(#2f9a80,#4fc2a3);
+--great:light-dark(#1b7fc0,#47a8ec);--exceptional:light-dark(#0646c4,#6f98ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.wide{font-stretch:118%;font-weight:800;letter-spacing:-.01em}
+.call{background:var(--band);color:var(--bandInk);position:relative;overflow:hidden;padding-top:max(clamp(24px,4vw,56px),env(safe-area-inset-top))}
+.call::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:radial-gradient(60% 100% at 50% 100%,rgba(79,194,163,.18),transparent 70%);pointer-events:none}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#a9cdd2}
+.top b{color:var(--bandInk);font-weight:700}
+.stale{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#f2d36b;color:#2a2208;font-weight:700;font-size:15px}
+.stale[hidden]{display:none}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:18px 0 10px;text-wrap:balance}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 8px;border-radius:99px;background:rgba(255,255,255,.1);font-weight:700;font-size:15px}
+.pill i{width:12px;height:12px;border-radius:50%;display:block}
+.lede{font-size:17px;max-width:62ch;margin:14px 0 0;color:#cfe6e9}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.quick button{all:unset;cursor:pointer;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.07);min-height:44px}
+.quick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.quick small{display:block;color:#a9cdd2;font-size:13px}
+.quick strong{font-size:16px}
+.days{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin:0 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;flex:1 0 auto;min-width:76px;padding:8px 12px 10px;border-radius:10px;text-align:center;font-size:14px;color:var(--mute);position:relative}
+.tabs button b{display:block;color:var(--ink);font-size:16px}
+.tabs button i{position:absolute;left:12px;right:12px;bottom:4px;height:4px;border-radius:4px}
+.tabs button[aria-selected=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.spot{border-top:3px solid var(--ink);padding-top:14px;scroll-margin-top:84px}
+.spot h2{font-size:26px;line-height:1.05;margin:0}
+.area{color:var(--mute);font-size:14px;margin:2px 0 14px}
+.area b{color:var(--ink);font-weight:700}.area .cold{color:var(--great)}
+.warning{margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--warnLine);background:var(--warn);border-radius:0 8px 8px 0;font-size:14px;font-weight:600}
+.strip{display:flex;align-items:flex-end;gap:2px;height:110px;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.strip button{all:unset;flex:1;cursor:pointer;border-radius:3px 3px 0 0;position:relative;min-height:8px;transition:transform .15s}
+.strip button:hover,.strip button[aria-pressed=true]{transform:scaleY(1.04);outline:2px solid var(--ink);outline-offset:1px}
+.strip button:focus-visible{outline:2px solid var(--ink)}
+.strip .night{opacity:.28}.strip .past{opacity:.45}.strip .night.past{opacity:.15}
+.hours{display:flex;font-size:12px;color:var(--mute);margin-top:4px}.hours span{flex:1}
+.readout{min-height:64px;margin:10px 0 16px;padding:10px 12px;background:var(--panel);border-radius:10px;font-size:14px}
+.readout b{font-size:15px}
+.sess{list-style:none;margin:0;padding:0}
+.sess details{border-bottom:1px solid var(--line)}
+.sess summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;cursor:pointer;min-height:44px}
+.sess summary::-webkit-details-marker{display:none}
+.sess summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.when{font-weight:700}.when small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tier{font-weight:800;font-stretch:112%;text-align:right;white-space:nowrap}
+.tier small{display:block;font-weight:500;font-stretch:100%;color:var(--mute);font-size:13px}
+.why{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.past-s{opacity:.5}
+.empty{color:var(--mute);font-size:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.parts{padding:0 0 14px}
+.part{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;border-radius:9px}
+.part p{grid-column:2/-1;margin:-4px 0 4px;color:var(--mute);font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.foot{background:var(--panel);padding-bottom:max(clamp(24px,4vw,56px),env(safe-area-inset-bottom))}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.foot h3{font-size:18px;margin:0 0 8px}
+.foot p,.foot li{font-size:15px;color:var(--mute);margin:0 0 8px}
+.foot ul{padding-left:18px;margin:0}
+.scale{display:flex;border-radius:10px;overflow:hidden;margin:4px 0 8px}
+.scale span{flex:1;padding:8px 6px;color:#fff;font-size:13px;font-weight:700;text-align:center}
+.scale span:nth-child(-n+2){color:#1b1b12}
+@media(max-width:900px){.spots,.cols{grid-template-columns:minmax(0,1fr)}.spot{max-width:640px}}
+@media(max-width:600px){.quick{grid-template-columns:minmax(0,1fr)}.strip{height:90px}.tabs button{min-width:64px;padding:8px 8px 10px}}
+@media(prefers-reduced-motion:reduce){.strip button{transition:none}}
+</style>
+</head>
+<body>
+<header class="call band"><div class="wrap">
+  <div class="top"><span><b>Dive call</b> · Cape spearfishing</span><span id="upd">Loading forecast…</span></div>
+  <p class="stale" id="stale" role="status" hidden></p>
+  <h1 class="wide" id="head">Working out where to dive</h1>
+  <div id="pill"></div>
+  <p class="lede" id="lede"></p>
+  <div class="quick" id="quick"></div>
+</div></header>
+
+<nav class="days" aria-label="Forecast days"><div class="tabs" id="tabs" role="tablist"></div></nav>
+
+<main class="band"><div class="wrap spots" id="spots"></div></main>
+
+<footer class="foot band"><div class="wrap cols">
+  <div>
+    <h3>The scale</h3>
+    <div class="scale" id="scale"></div>
+    <p>Colours run from murky to gin-clear. Exceptional only shows when nothing at all is holding the spot back.</p>
+  </div>
+  <div>
+    <h3>How it's rated</h3>
+    <ul>
+      <li><b>Wind</b>: speed, weighed by whether it blows on, across or off that bit of coast. Strong offshore still loses points for drift and chop.</li>
+      <li><b>Swell</b>: offshore swell cut down for how sheltered the spot is and which way it faces, with longer periods counted as more surge.</li>
+      <li><b>Clarity</b>: what the last 24 hours did. Onshore wind and big swell stir it up, offshore wind cleans it. Very cold water, or a sharp drop in a day, is flagged as likely upwelling.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Worth knowing</h3>
+    <p id="src"></p>
+    <p>These are model forecasts, not live readings. Vis, temperature and fish are always a gamble, so trust your eyes at the water.</p>
+    <p>Betty's Bay MPA is closed to spearfishing. Carry your permit everywhere else.</p>
+  </div>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "spots": [
+    {
+      "id": "millers",
+      "name": "Miller's Point",
+      "area": "False Bay",
+      "lat": -34.2313,
+      "lon": 18.4763,
+      "facing": 100,
+      "shelter": 0.6,
+      "note": "Tucked inside False Bay, so the big SW swell mostly wraps past. SE wind blows straight in, NW and W are offshore.",
+      "marine": {
+        "lat": -34.2313,
+        "lon": 18.4763,
+        "offsetKm": 0
+      }
+    },
+    {
+      "id": "bettys",
+      "name": "Betty's Bay",
+      "area": "Overberg",
+      "lat": -34.3685,
+      "lon": 18.8754,
+      "facing": 195,
+      "shelter": 1,
+      "note": "Open to the south, so it takes the full swell.",
+      "warning": "Spearfishing is banned inside the Betty's Bay MPA. Dive the Pringle Bay or Kleinmond ends.",
+      "marine": {
+        "lat": -34.3685,
+        "lon": 18.8754,
+        "offsetKm": 0
+      }
+    },
+    {
+      "id": "bakoven",
+      "name": "Bakoven",
+      "area": "Atlantic seaboard",
+      "lat": -33.9604,
+      "lon": 18.3732,
+      "facing": 270,
+      "shelter": 0.85,
+      "note": "The south-easter is offshore here. Clean water, but it often brings cold upwelling.",
+      "marine": {
+        "lat": -33.9604,
+        "lon": 18.3732,
+        "offsetKm": 0
+      }
+    }
+  ]
+}

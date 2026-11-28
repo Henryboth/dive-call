@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dive Call</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a skipper's morning call, short and decisive
+   IDEA: a water-clarity chart, the tier colours run from murky to gin-clear
+   PICTURE: three spot strips of 3-hourly bars, coloured by clarity tier
+   COLOUR and TYPE: deep kelp-water band, white ground, clarity scale; Archivo wide for calls, normal for text
+   LAYOUT: verdict band, three spot columns, method and legend at the foot */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061a20);--ink:light-dark(#0c2026,#e3eef0);--mute:light-dark(#5a6d72,#8fa6ab);
+--line:light-dark(#e3e9ea,#14323a);--panel:light-dark(#f6f9f9,#0a252c);--band:#0a3a44;--bandInk:#eaf6f7;
+--poor:light-dark(#8c7853,#b39a6a);--fair:light-dark(#a1953a,#cbbd5c);--good:light-dark(#2f9a80,#4fc2a3);
+--great:light-dark(#1b7fc0,#47a8ec);--exceptional:light-dark(#0646c4,#6f98ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.wide{font-stretch:118%;font-weight:800;letter-spacing:-.01em}
+.call{background:var(--band);color:var(--bandInk);position:relative;overflow:hidden}
+.call::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:radial-gradient(60% 100% at 50% 100%,rgba(79,194,163,.18),transparent 70%);pointer-events:none}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#a9cdd2}
+.top b{color:var(--bandInk);font-weight:700}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:18px 0 10px;text-wrap:balance}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 8px;border-radius:99px;background:rgba(255,255,255,.1);font-weight:700;font-size:15px}
+.pill i{width:12px;height:12px;border-radius:50%;display:block}
+.lede{font-size:17px;max-width:62ch;margin:14px 0 0;color:#cfe6e9}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.quick button{all:unset;cursor:pointer;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.07);min-height:44px}
+.quick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.quick small{display:block;color:#a9cdd2;font-size:13px}
+.quick strong{font-size:16px}
+.spots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.spot{border-top:3px solid var(--ink);padding-top:14px}
+.spot h2{font-size:26px;line-height:1.05;margin:0}
+.area{color:var(--mute);font-size:14px;margin:2px 0 14px}
+.strip{display:flex;align-items:flex-end;gap:3px;height:110px;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.strip button{all:unset;flex:1;cursor:pointer;border-radius:3px 3px 0 0;position:relative;min-height:8px;transition:transform .15s}
+.strip button:hover,.strip button[aria-pressed=true]{transform:scaleY(1.04);outline:2px solid var(--ink);outline-offset:1px}
+.strip button:focus-visible{outline:2px solid var(--ink)}
+.strip .night{opacity:.28}.strip .past{opacity:.45}
+.days{display:flex;font-size:13px;color:var(--mute);margin-top:6px}.days span{flex:1}
+.readout{min-height:64px;margin:10px 0 16px;padding:10px 12px;background:var(--panel);border-radius:10px;font-size:14px}
+.readout b{font-size:15px}
+.sess{list-style:none;margin:0;padding:0}
+.sess details{border-bottom:1px solid var(--line)}
+.sess summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;cursor:pointer;min-height:44px}
+.sess summary::-webkit-details-marker{display:none}
+.sess summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.when{font-weight:700}.when small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tier{font-weight:800;font-stretch:112%;text-align:right;white-space:nowrap}
+.why{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.past-s{opacity:.5}
+.parts{padding:0 0 14px}
+.part{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.meter{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;border-radius:9px}
+.part p{grid-column:2/-1;margin:-4px 0 4px;color:var(--mute);font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.foot{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.foot h3{font-size:18px;margin:0 0 8px}
+.foot p,.foot li{font-size:15px;color:var(--mute);margin:0 0 8px}
+.foot ul{padding-left:18px;margin:0}
+.scale{display:flex;border-radius:10px;overflow:hidden;margin:4px 0 8px}
+.scale span{flex:1;padding:8px 6px;color:#fff;font-size:13px;font-weight:700;text-align:center}
+.scale span:nth-child(-n+2){color:#1b1b12}
+@media(max-width:900px){.spots,.cols{grid-template-columns:minmax(0,1fr)}.spot{max-width:640px}}
+@media(max-width:600px){.quick{grid-template-columns:minmax(0,1fr)}.strip{height:90px}}
+@media(prefers-reduced-motion:reduce){.strip button{transition:none}}
+</style>
+</head>
+<body>
+<header class="call band"><div class="wrap">
+  <div class="top"><span><b>Dive call</b> · Cape spearfishing</span><span id="upd">Loading forecast…</span></div>
+  <h1 class="wide" id="head">Working out where to dive</h1>
+  <div id="pill"></div>
+  <p class="lede" id="lede"></p>
+  <div class="quick" id="quick"></div>
+</div></header>
+
+<main class="band"><div class="wrap spots" id="spots"></div></main>
+
+<footer class="foot band"><div class="wrap cols">
+  <div>
+    <h3>The scale</h3>
+    <div class="scale" id="scale"></div>
+    <p>Colours run from murky to gin-clear. Exceptional only shows when nothing at all is holding the spot back.</p>
+  </div>
+  <div>
+    <h3>How it's rated</h3>
+    <ul>
+      <li><b>Wind</b>: speed, weighed by whether it blows on, across or off that bit of coast. Strong offshore still loses points for drift and chop.</li>
+      <li><b>Swell</b>: offshore swell cut down for how sheltered the spot is and which way it faces, with longer periods counted as more surge.</li>
+      <li><b>Clarity</b>: what the last 24 hours did. Onshore wind and big swell stir it up, offshore wind cleans it.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Worth knowing</h3>
+    <p id="src"></p>
+    <p>These are model forecasts, not live readings. Vis, temperature and fish are always a gamble, so trust your eyes at the water.</p>
+    <p>Betty's Bay MPA is closed to spearfishing. Carry your permit everywhere else.</p>
+  </div>
+</div></footer>
+
+<script src="score.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col = t => `var(--${t.key})`;
+const DAY = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const dayName = d => DAY[new Date(d + 'T12:00:00Z').getUTCDay()];
+const hh = t => t.slice(11, 13);
+const fmt = new Intl.DateTimeFormat('en-CA', {timeZone:'Africa/Johannesburg', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', hourCycle:'h23'});
+const nowKey = (() => { const p = Object.fromEntries(fmt.formatToParts(new Date()).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}T${p.hour}`; })();
+const isPast = (t, plusHours) => { const h = +hh(t) + plusHours; const k = t.slice(0, 11) + String(Math.min(h, 23)).padStart(2, '0'); return k < nowKey; };
+const today = nowKey.slice(0, 10);
+const relDay = d => d === today ? 'Today' : dayName(d);
+
+$('#scale').innerHTML = DiveScore.TIERS.map(t => `<span style="background:${col(t)}">${t.name}</span>`).join('');
+
+function readout(el, spot, x) {
+  el.innerHTML = `<b>${esc(relDay(x.r.t.slice(0,10)))} ${esc(hh(x.r.t))}:00</b> · <span style="color:${col(x.tier)};font-weight:800">${esc(x.tier.name)}</span> ${x.day ? '' : '<span style="color:var(--mute)">(dark)</span>'}<br>` +
+    x.parts.map(p => esc(p.text)).join(' · ');
+}
+
+function renderSpot(res) {
+  const { spot, slots, sessions } = res;
+  const days = [...new Set(slots.map(x => x.r.t.slice(0, 10)))];
+  const next = sessions.find(s => !isPast(s.end, 1)) || sessions[sessions.length - 1];
+  const el = document.createElement('section');
+  el.className = 'spot'; el.id = spot.id;
+  el.innerHTML = `
+    <h2 class="wide">${esc(spot.name)}</h2>
+    <div class="area">${esc(spot.area)} · forecast point: ${esc(spot.model)}</div>
+    <div class="strip" role="group" aria-label="3-hourly ratings">${slots.map((x, i) =>
+      `<button type="button" data-i="${i}" aria-label="${esc(x.r.t)} ${esc(x.tier.name)}" class="${x.day ? '' : 'night'} ${isPast(x.r.t, 3) ? 'past' : ''}" style="height:${Math.max(8, x.score)}%;background:${col(x.tier)}"></button>`).join('')}</div>
+    <div class="days">${days.map(d => `<span>${esc(relDay(d))}</span>`).join('')}</div>
+    <div class="readout" aria-live="polite"></div>
+    <ul class="sess">${sessions.map(s => `
+      <li class="${isPast(s.end, 1) ? 'past-s' : ''}"><details ${s === next ? 'open' : ''}>
+        <summary>
+          <span class="when">${esc(relDay(s.date))} ${esc(s.name.toLowerCase())}<small>${esc(hh(s.start))}:00 to ${esc(String(+hh(s.end) + 3).padStart(2,'0'))}:00${isPast(s.end, 1) ? ' · gone' : ''}</small></span>
+          <span class="tier" style="color:${col(s.tier)}">${esc(s.tier.name)}</span>
+          <span class="why">${esc(s.why)}</span>
+        </summary>
+        <div class="parts">${s.parts.map(p => `
+          <div class="part"><span>${esc(p.label)}</span><span class="meter"><i style="width:${p.score}%;background:${col(DiveScore.tierOf(p.score))}"></i></span><span class="num">${p.score}</span><p>${esc(p.text)}</p></div>`).join('')}
+        </div>
+      </details></li>`).join('')}</ul>
+    <p class="note">${esc(spot.note)}</p>`;
+  const ro = el.querySelector('.readout');
+  const btns = [...el.querySelectorAll('.strip button')];
+  const pick = i => { btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i)); readout(ro, spot, slots[i]); };
+  btns.forEach(b => { b.addEventListener('click', () => pick(+b.dataset.i)); b.addEventListener('mouseenter', () => pick(+b.dataset.i)); });
+  const first = slots.findIndex(x => x.day && !isPast(x.r.t, 3));
+  pick(first < 0 ? slots.length - 1 : first);
+  return { el, next };
+}
+
+function render(data) {
+  const results = data.spots.map(DiveScore.rateSpot);
+  const box = $('#spots'); box.innerHTML = '';
+  const nexts = results.map(r => { const o = renderSpot(r); box.appendChild(o.el); return o.next; });
+  const upcoming = results.flatMap(r => r.sessions.filter(s => !isPast(s.end, 1)).map(s => ({ s, spot: r.spot })));
+  const best = upcoming.sort((a, b) => b.s.score - a.s.score || a.s.start.localeCompare(b.s.start))[0];
+  $('#upd').textContent = `Forecast from ${dayName(data.updated.slice(0,10))} ${data.updated.slice(11,16)}`;
+  $('#src').textContent = `Data: ${data.source}. Runs out after ${dayName(results[0].slots.at(-1).r.t.slice(0,10))} night.`;
+  if (!best) { $('#head').textContent = 'This forecast has run out'; $('#lede').textContent = 'Every window in it has passed. Ask for a refresh.'; return; }
+  const b = best.s;
+  $('#head').textContent = `${best.spot.name}, ${relDay(b.date).toLowerCase() === 'today' ? 'today' : relDay(b.date)} ${b.name.toLowerCase()}`;
+  $('#pill').innerHTML = `<span class="pill"><i style="background:${col(b.tier)}"></i>${esc(b.tier.name)} · ${b.score}/100</span>`;
+  $('#lede').textContent = `${b.why}. ${b.parts.map(p => p.text).join('. ')}.`;
+  $('#quick').innerHTML = results.map((r, i) => { const s = nexts[i]; return `<button type="button" data-go="${esc(r.spot.id)}"><small>${esc(r.spot.name)} · next up</small><strong style="color:#fff">${esc(relDay(s.date))} ${esc(s.name.toLowerCase())}: </strong><strong style="color:${s.tier.key === 'poor' || s.tier.key === 'fair' ? '#e8d7a6' : '#9fe3cf'}">${esc(s.tier.name)}</strong></button>`; }).join('');
+  document.querySelectorAll('[data-go]').forEach(x => x.addEventListener('click', () => document.getElementById(x.dataset.go).scrollIntoView({ behavior: 'smooth' })));
+}
+
+fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(render).catch(() => {
+  $('#head').textContent = 'Couldn’t load the forecast'; $('#lede').textContent = 'Try reloading the page.';
+});
+}
+</script>
+</body>
+</html>
