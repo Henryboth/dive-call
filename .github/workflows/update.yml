@@ -36,12 +36,17 @@ jobs:
           node-version: 22
 
       - name: Fetch and score the forecast
+        id: fetch
+        # Open-Meteo sometimes refuses GitHub's shared machines for the day. If so, keep the
+        # last forecast, skip alerts, still publish the page, and try again at the next run.
+        continue-on-error: true
         run: node scripts/update.mjs
 
       - name: Run tests
         run: node --test
 
       - name: Send alerts
+        if: steps.fetch.outcome == 'success'
         # An alert hiccup shouldn't stop the page updating
         continue-on-error: true
         env:
