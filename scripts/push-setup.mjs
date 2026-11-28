@@ -107,10 +107,11 @@ MAX_SUBSCRIPTIONS = "300"
   console.log('If Cloudflare asks you to pick a workers.dev subdomain, any name is fine.');
   const dep = runRecorded('npx', [...WRANGLER, 'deploy'], WORKER);
   if (!dep.ok) die('Deploy failed. Fix the problem above and run this script again.');
-  let api = (dep.out.match(/https:\/\/[a-z0-9.-]+\.workers\.dev/i) || [])[0];
+  // The worker's own address starts with its name; don't pick up the bare account subdomain
+  let api = (dep.out.match(new RegExp(`https://${NAME}\\.[a-z0-9-]+\\.workers\\.dev`, 'i')) || [])[0];
   while (!api) {
-    const a = await ask('Paste the https://….workers.dev address shown above: ');
-    if (/^https:\/\/[a-z0-9.-]+\.workers\.dev\/?$/i.test(a)) api = a.replace(/\/$/, '');
+    const a = await ask(`Paste the https://${NAME}.….workers.dev address shown above: `);
+    if (new RegExp(`^https://${NAME}\\.[a-z0-9-]+\\.workers\\.dev/?$`, 'i').test(a)) api = a.replace(/\/$/, '');
   }
   console.log(`Service at ${api}`);
   if (!wrangler(['secret', 'put', 'ADMIN_TOKEN'], { input: secrets.adminToken }).ok) die('Could not set the service password on Cloudflare.');

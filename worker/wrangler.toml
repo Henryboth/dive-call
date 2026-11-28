@@ -1,0 +1,13 @@
+# Cloudflare Worker for Dive Call phone alerts. Written by scripts/push-setup.mjs.
+name = "dive-call-push"
+main = "index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "ca721b4321a44d07b35c449a819aced4"
+
+[vars]
+ALLOWED_ORIGIN = "https://henryboth.github.io"
+MAX_SUBSCRIPTIONS = "300"
