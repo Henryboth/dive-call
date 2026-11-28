@@ -1,8 +1,8 @@
 # Dive Call
 
-Rates spearfishing conditions at Miller's Point, Betty's Bay and Bakoven, shows them on a web page you can add to your phone's home screen, and posts in a Telegram group when a good window is coming.
+Rates spearfishing conditions at Miller's Point, Betty's Bay and Bakoven, shows them on a web page you can add to your phone's home screen, and sends a phone notification when a good window is coming.
 
-It refreshes itself four times a day (04:00, 10:00, 16:00 and 22:00 Cape Town time) and costs nothing to run. It uses Open-Meteo for forecasts, GitHub Actions to run the update, GitHub Pages to host the page and Telegram for alerts. There are no accounts for your friends, no tracking and no analytics.
+It refreshes itself four times a day (04:00, 10:00, 16:00 and 22:00 Cape Town time) and costs nothing to run. It uses Open-Meteo for forecasts, GitHub Actions to run the update, GitHub Pages to host the page, and a tiny Cloudflare Worker (free plan) to keep the list of phones that turned alerts on. Telegram can be added too. There are no accounts for your friends, no tracking and no analytics.
 
 ## How it works
 
@@ -14,7 +14,7 @@ It refreshes itself four times a day (04:00, 10:00, 16:00 and 22:00 Cape Town ti
 
    These combine into a tier: Poor, Fair, Good, Great or Exceptional. Exceptional also needs all three scores to be 80 or more.
 3. **Publish.** The ratings go to `web/data/ratings.json`, and the page in `web/` reads that file.
-4. **Alert.** `scripts/notify.mjs` posts in the Telegram group when a session in the next 48 hours is Great or Exceptional. If an alerted session later drops to Fair or Poor, it posts "Called off".
+4. **Alert.** `scripts/notify.mjs` sends a notification to every phone that turned alerts on when a session in the next 48 hours is Great or Exceptional. If an alerted session later drops to Fair or Poor, it sends "Called off". If Telegram is set up, the same alerts go to the Telegram group.
 
 ## Everyday tasks
 
@@ -86,9 +86,35 @@ Each spot looks like this:
 
 For bigger changes to how things are scored, open the folder in Claude Code and describe what you want. For example: "Miller's Point was murky today even though it said Great. Tighten the clarity score after south-easters."
 
-### Telegram
+### Phone alerts
 
-The workflow reads two GitHub secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. To set them, go to the repo, then **Settings > Secrets and variables > Actions > New repository secret**. If they are missing, alerts are skipped and everything else still runs.
+**Getting alerts on a phone (for you and your mates):**
+
+- **iPhone** (iOS 16.4 or newer): open the page in Safari, tap **Share > Add to Home Screen**, then open Dive Call from the Home Screen and tap **Turn on alerts**. This only works from the Home Screen version.
+- **Android**: open the page in Chrome and tap **Turn on alerts**. Adding it to the Home Screen is optional.
+- **To stop alerts**: tap **Turn off** on the page.
+
+If someone clears their browser data or reinstalls the Home Screen app, they need to tap **Turn on alerts** again.
+
+**Testing alerts:** go to **Actions > Update forecast > Run workflow** and tick **Also send a test alert**. Or run:
+
+```bash
+gh workflow run update.yml -f test_alert=true
+```
+
+**How it works:** when someone taps "Turn on alerts", their phone gives the page a private delivery address, and the page sends that address to a small service on Cloudflare (`worker/`). That service stores only the addresses, with no names. Four times a day the GitHub workflow fetches the list and sends each alert through Apple's or Google's push service. Phones that have turned alerts off are removed from the list automatically. The service accepts at most 300 phones.
+
+**One-time setup (already done for this repo):** you need free GitHub and Cloudflare accounts. Run this from the dive-call folder:
+
+```bash
+node scripts/push-setup.mjs
+```
+
+It signs you in to Cloudflare, deploys the service, makes the signing keys, and saves them as GitHub secrets: `VAPID_PRIVATE_KEY`, `PUSH_ADMIN_TOKEN` and the `PUSH_API` variable. It also writes `web/push-config.json`. Commit and push that file afterwards. A copy of the keys is kept in `.secrets/push.json`, which is never committed. Running the script again reuses those keys, so phones stay subscribed.
+
+### Telegram (optional)
+
+Alerts can also go to a Telegram group. The workflow reads two GitHub secrets: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. To set them, go to the repo, then **Settings > Secrets and variables > Actions > New repository secret**. If they are missing, Telegram is skipped and everything else still runs.
 
 To find the chat ID, add the bot to your group and send a message in the group. Then run this on your computer, with your bot token in place of `<token>`:
 
@@ -98,25 +124,13 @@ TELEGRAM_BOT_TOKEN=<token> node scripts/notify.mjs --find-chat
 
 Group IDs start with a minus sign.
 
-To check the secrets work on GitHub, go to **Actions > Update forecast > Run workflow** and tick **Also send a test message to the Telegram group**. Or run:
-
-```bash
-gh workflow run update.yml -f telegram_test=true
-```
-
-Other commands:
+### Alert commands
 
 ```bash
 node scripts/notify.mjs --dry-run
 ```
 
 This prints what would be sent right now, without sending anything.
-
-```bash
-TELEGRAM_BOT_TOKEN=<token> TELEGRAM_CHAT_ID=<id> node scripts/notify.mjs --test
-```
-
-This sends a test message to the group.
 
 Each spot gets at most one alert per session. The list of sessions already alerted is kept in `state/notified.json`. Delete the entries in that file if you want a session to be alerted again.
 
@@ -150,7 +164,12 @@ This shows the page at http://localhost:3000.
 | `settings.json` | Sessions, tier thresholds, water temperature and alert rules. |
 | `lib/score.js` | The scoring model. |
 | `scripts/update.mjs` | Fetches from Open-Meteo, scores and writes `web/data/`. |
-| `scripts/notify.mjs` | Telegram alerts. |
+| `scripts/notify.mjs` | Sends alerts to phones and, if set up, Telegram. |
+| `scripts/push-setup.mjs` | One-time setup for phone alerts. |
+| `lib/webpush.mjs` | Sends phone notifications (Web Push), with no dependencies. |
+| `worker/` | The Cloudflare Worker that stores which phones want alerts. |
+| `web/push.js` | The "Turn on alerts" button. |
+| `web/push-config.json` | The service address and public key for the button. Written by the setup script. |
 | `scripts/make-icons.mjs` | Redraws the app icons. You only need it if you change their look. |
 | `web/` | The page that is published to GitHub Pages: HTML, JS, service worker, manifest and icons. |
 | `web/data/ratings.json` | The latest ratings that the page shows. |

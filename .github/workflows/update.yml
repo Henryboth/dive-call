@@ -6,8 +6,8 @@ on:
     - cron: '0 2,8,14,20 * * *'
   workflow_dispatch: # the "Run workflow" button on the Actions tab
     inputs:
-      telegram_test:
-        description: 'Also send a test message to the Telegram group'
+      test_alert:
+        description: 'Also send a test alert (phones and Telegram)'
         type: boolean
         default: false
   push:
@@ -41,15 +41,18 @@ jobs:
       - name: Run tests
         run: node --test
 
-      - name: Send Telegram alerts
-        # A Telegram hiccup shouldn't stop the page updating
+      - name: Send alerts
+        # An alert hiccup shouldn't stop the page updating
         continue-on-error: true
         env:
+          PUSH_API: ${{ vars.PUSH_API }}
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PAGE_URL: ${{ vars.PAGE_URL }}
         run: |
-          if [ "${{ inputs.telegram_test }}" = "true" ]; then node scripts/notify.mjs --test; fi
+          if [ "${{ inputs.test_alert }}" = "true" ]; then node scripts/notify.mjs --test; fi
           node scripts/notify.mjs
 
       - name: Commit data if it changed

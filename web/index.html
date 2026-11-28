@@ -48,6 +48,14 @@ h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:18px 0 10px;text-wra
 .quick button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .quick small{display:block;color:#a9cdd2;font-size:13px}
 .quick strong{font-size:16px}
+.alerts{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.07);font-size:14px;color:#cfe6e9}
+.alerts[hidden]{display:none}
+.alerts p{margin:0;flex:1 1 260px}.alerts b{color:var(--bandInk)}
+.alerts button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.alerts .on{padding:0 18px;border-radius:99px;background:#9fe3cf;color:#06303a}
+.alerts .link{color:#9fe3cf;text-decoration:underline;text-underline-offset:3px}
+.alerts button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.alerts button:disabled{opacity:.7;cursor:default}
 .days{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin:0 auto}
 .tabs::-webkit-scrollbar{display:none}
@@ -108,6 +116,7 @@ h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:18px 0 10px;text-wra
   <div id="pill"></div>
   <p class="lede" id="lede"></p>
   <div class="quick" id="quick"></div>
+  <div class="alerts" id="alerts" aria-live="polite" hidden></div>
 </div></header>
 
 <nav class="days" aria-label="Forecast days"><div class="tabs" id="tabs" role="tablist"></div></nav>
@@ -137,5 +146,6 @@ h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:18px 0 10px;text-wra
 </div></footer>
 
 <script src="app.js"></script>
+<script src="push.js"></script>
 </body>
 </html>
