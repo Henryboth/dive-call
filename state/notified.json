@@ -1,1 +1,17 @@
-{}
+{
+  "millers:2026-11-29:Morning": {
+    "tier": "great",
+    "score": 73,
+    "alerted": "2026-11-28T22:08"
+  },
+  "bakoven:2026-11-29:Morning": {
+    "tier": "great",
+    "score": 76,
+    "alerted": "2026-11-28T22:08"
+  },
+  "bakoven:2026-11-29:Afternoon": {
+    "tier": "great",
+    "score": 71,
+    "alerted": "2026-11-28T22:08"
+  }
+}
