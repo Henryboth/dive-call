@@ -54,7 +54,8 @@ jobs:
             echo "No changes"
           else
             git commit -m "Update forecast $(TZ=Africa/Johannesburg date '+%a %d %b %H:%M')"
-            git pull --rebase
+            # If another run pushed data in the meantime, keep this run's fresher files
+            git pull --rebase -X theirs
             git push
           fi
 
