@@ -46,7 +46,7 @@ Put spot config in one file (`spots.json`) so spots can be added or tweaked with
 - Show "updated X hours ago". If the data is older than 12 hours, say so clearly.
 
 ### 4. Schedule and hosting (GitHub)
-- GitHub Actions workflow: cron `0 2,8,14,20 * * *` (UTC, so 04:00, 10:00, 16:00 and 22:00 in Cape Town) plus `workflow_dispatch`. Steps: run `scripts/update.mjs`, run the tests, commit `web/data/` if changed, deploy `web/` to GitHub Pages.
+- GitHub Actions workflow: cron `17 */3 * * *` (UTC, every 3 hours at :17; GitHub skips some scheduled runs, so run often and off the hour) plus `workflow_dispatch`. Steps: run `scripts/update.mjs`, run the tests, commit `web/data/` if changed, deploy `web/` to GitHub Pages.
 
 ### 5. Alerts (Telegram)
 - `scripts/notify.mjs`, run after the update in the same workflow.

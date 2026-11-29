@@ -2,7 +2,7 @@
 
 Rates spearfishing conditions at Miller's Point, Kalk Bay, Rooi-Els, Betty's Bay and Bakoven, shows them on a web page you can add to your phone's home screen, and sends a phone notification when a good window is coming.
 
-It refreshes itself four times a day (04:00, 10:00, 16:00 and 22:00 Cape Town time) and costs nothing to run. It uses Open-Meteo for forecasts, GitHub Actions to run the update, GitHub Pages to host the page, and a tiny Cloudflare Worker (free plan) to keep the list of phones that turned alerts on. Telegram can be added too. There are no accounts for your friends, no tracking and no analytics.
+It refreshes itself every 3 hours (at 02:17, 05:17, 08:17, 11:17, 14:17, 17:17, 20:17 and 23:17 Cape Town time) and costs nothing to run. It uses Open-Meteo for forecasts, GitHub Actions to run the update, GitHub Pages to host the page, and a tiny Cloudflare Worker (free plan) to keep the list of phones that turned alerts on. Telegram can be added too. There are no accounts for your friends, no tracking and no analytics.
 
 ## How it works
 
@@ -104,7 +104,7 @@ If someone clears their browser data or reinstalls the Home Screen app, they nee
 gh workflow run update.yml -f test_alert=true
 ```
 
-**How it works:** when someone taps "Turn on alerts", their phone gives the page a private delivery address, and the page sends that address to a small service on Cloudflare (`worker/`). That service stores only the addresses, with no names. Four times a day the GitHub workflow fetches the list and sends each alert through Apple's or Google's push service. Phones that have turned alerts off are removed from the list automatically. The service accepts at most 300 phones.
+**How it works:** when someone taps "Turn on alerts", their phone gives the page a private delivery address, and the page sends that address to a small service on Cloudflare (`worker/`). That service stores only the addresses, with no names. Every 3 hours the GitHub workflow fetches the list and sends each alert through Apple's or Google's push service. Phones that have turned alerts off are removed from the list automatically. The service accepts at most 300 phones.
 
 **One-time setup (already done for this repo):** you need free GitHub and Cloudflare accounts. Run this from the dive-call folder:
 

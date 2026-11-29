@@ -3,7 +3,7 @@ name: Update forecast
 on:
   schedule:
     # UTC. Cape Town is UTC+2, so this is 04:00, 10:00, 16:00 and 22:00 local.
-    - cron: '0 2,8,14,20 * * *'
+    - cron: '17 */3 * * *'  # every 3 hours at :17 (GitHub sometimes skips runs; on-the-hour slots are skipped most)
   workflow_dispatch: # the "Run workflow" button on the Actions tab
     inputs:
       test_alert:
