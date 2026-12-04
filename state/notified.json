@@ -1,12 +1,1 @@
-{
-  "millers:2026-12-01:Morning": {
-    "tier": "great",
-    "score": 71,
-    "alerted": "2026-11-29T11:38"
-  },
-  "millers:2026-12-01:Afternoon": {
-    "tier": "great",
-    "score": 71,
-    "alerted": "2026-12-01T07:46"
-  }
-}
+{}
