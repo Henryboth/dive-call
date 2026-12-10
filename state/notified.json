@@ -38,5 +38,10 @@
     "tier": "great",
     "score": 71,
     "alerted": "2026-12-08T12:53"
+  },
+  "bakoven:2026-12-10:Afternoon": {
+    "tier": "great",
+    "score": 70,
+    "alerted": "2026-12-10T04:57"
   }
 }
