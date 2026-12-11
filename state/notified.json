@@ -1,19 +1,4 @@
 {
-  "bakoven:2026-12-07:Morning": {
-    "tier": "great",
-    "score": 85,
-    "alerted": "2026-12-05T09:38"
-  },
-  "rooiels:2026-12-07:Morning": {
-    "tier": "great",
-    "score": 72,
-    "alerted": "2026-12-06T09:25"
-  },
-  "bakoven:2026-12-07:Afternoon": {
-    "tier": "great",
-    "score": 74,
-    "alerted": "2026-12-06T09:25"
-  },
   "kalkbay:2026-12-10:Morning": {
     "tier": "great",
     "score": 75,
