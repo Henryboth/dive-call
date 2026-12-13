@@ -58,5 +58,25 @@
     "tier": "great",
     "score": 87,
     "alerted": "2026-12-12T20:02"
+  },
+  "millers:2026-12-15:Morning": {
+    "tier": "great",
+    "score": 83,
+    "alerted": "2026-12-13T09:32"
+  },
+  "kalkbay:2026-12-15:Morning": {
+    "tier": "great",
+    "score": 87,
+    "alerted": "2026-12-13T09:32"
+  },
+  "rooiels:2026-12-15:Morning": {
+    "tier": "great",
+    "score": 86,
+    "alerted": "2026-12-13T09:32"
+  },
+  "bakoven:2026-12-15:Morning": {
+    "tier": "great",
+    "score": 78,
+    "alerted": "2026-12-13T09:32"
   }
 }
