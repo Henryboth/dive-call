@@ -1,14 +1,4 @@
 {
-  "millers:2026-12-12:Morning": {
-    "tier": "great",
-    "score": 81,
-    "alerted": "2026-12-10T20:02"
-  },
-  "kalkbay:2026-12-12:Morning": {
-    "tier": "great",
-    "score": 88,
-    "alerted": "2026-12-10T20:02"
-  },
   "rooiels:2026-12-14:Morning": {
     "tier": "exceptional",
     "score": 90,
