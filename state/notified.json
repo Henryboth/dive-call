@@ -93,5 +93,15 @@
     "tier": "great",
     "score": 79,
     "alerted": "2026-12-15T17:24"
+  },
+  "rooiels:2026-12-19:Morning": {
+    "tier": "great",
+    "score": 78,
+    "alerted": "2026-12-17T11:42"
+  },
+  "bakoven:2026-12-19:Morning": {
+    "tier": "great",
+    "score": 72,
+    "alerted": "2026-12-17T11:42"
   }
 }
