@@ -86,5 +86,20 @@
     "tier": "great",
     "score": 83,
     "alerted": "2026-12-27T07:37"
+  },
+  "millers:2026-12-30:Morning": {
+    "tier": "great",
+    "score": 75,
+    "alerted": "2026-12-28T13:18"
+  },
+  "kalkbay:2026-12-30:Morning": {
+    "tier": "great",
+    "score": 86,
+    "alerted": "2026-12-28T13:18"
+  },
+  "kalkbay:2026-12-30:Afternoon": {
+    "tier": "great",
+    "score": 73,
+    "alerted": "2026-12-28T13:18"
   }
 }
