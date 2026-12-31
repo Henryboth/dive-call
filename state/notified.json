@@ -1,26 +1,4 @@
 {
-  "millers:2026-12-27:Morning": {
-    "tier": "fair",
-    "score": 47,
-    "alerted": "2026-12-25T12:23",
-    "calledOff": "2026-12-26T11:50"
-  },
-  "kalkbay:2026-12-27:Morning": {
-    "tier": "fair",
-    "score": 43,
-    "alerted": "2026-12-25T12:23",
-    "calledOff": "2026-12-26T19:39"
-  },
-  "rooiels:2026-12-27:Morning": {
-    "tier": "great",
-    "score": 74,
-    "alerted": "2026-12-25T12:23"
-  },
-  "bakoven:2026-12-27:Morning": {
-    "tier": "great",
-    "score": 79,
-    "alerted": "2026-12-25T12:23"
-  },
   "millers:2026-12-29:Morning": {
     "tier": "great",
     "score": 74,
